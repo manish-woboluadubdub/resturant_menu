@@ -1,0 +1,942 @@
+/* Import premium fonts for the templates */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;700&display=swap');
+
+/* ====================================================
+   1. Theme Variable Definitions
+==================================================== */
+
+/* FINE DINING (Charcoal & Gold Elegance) */
+.theme-fine-dining {
+  --bg-primary: #0b0d10;
+  --bg-secondary: #14181f;
+  --bg-card: #181d25;
+  --text-primary: #f5f2eb;
+  --text-secondary: #a3a9b3;
+  --accent: #c5a880;
+  --accent-rgb: 197, 168, 128;
+  --accent-hover: #bda075;
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Playfair Display', Georgia, serif;
+  --border-style: 1px solid #2e261b;
+  --border-radius: 4px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --header-alignment: center;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --header-bg: linear-gradient(180deg, #0b0d10 0%, #181d25 100%);
+}
+
+/* FRESH & ORGANIC (Sage Green & Cream Botanical) */
+.theme-fresh-vegan {
+  --bg-primary: #f4f7f5;
+  --bg-secondary: #e9efe9;
+  --bg-card: #ffffff;
+  --text-primary: #1c2e24;
+  --text-secondary: #5a6e62;
+  --accent: #3b7a57;
+  --accent-rgb: 59, 122, 87;
+  --accent-hover: #2e6043;
+  --font-title: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --border-style: 1px solid rgba(59, 122, 87, 0.15);
+  --border-radius: 20px;
+  --shadow: 0 12px 24px rgba(59, 122, 87, 0.06);
+  --header-alignment: left;
+  --card-shadow: 0 10px 25px rgba(59, 122, 87, 0.05);
+  --header-bg: linear-gradient(135deg, #e9efe9 0%, #f4f7f5 100%);
+}
+
+/* COZY CAFE (Warm Peach & Latte Softness) */
+.theme-cozy-cafe {
+  --bg-primary: #fbf8f5;
+  --bg-secondary: #f4eae1;
+  --bg-card: #ffffff;
+  --text-primary: #523b2c;
+  --text-secondary: #8c7565;
+  --accent: #dd7c6c;
+  --accent-rgb: 221, 124, 108;
+  --accent-hover: #cf6857;
+  --font-title: 'Quicksand', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+  --border-style: 2px dashed rgba(221, 124, 108, 0.2);
+  --border-radius: 16px;
+  --shadow: 0 10px 25px rgba(221, 124, 108, 0.08);
+  --header-alignment: center;
+  --card-shadow: 0 8px 20px rgba(221, 124, 108, 0.06);
+  --header-bg: linear-gradient(135deg, #f4eae1 0%, #fbf8f5 100%);
+}
+
+/* PIZZA & GRILL (Tomato Red & Warm Charcoal) */
+.theme-pizza-fiesta {
+  --bg-primary: #faf6f0;
+  --bg-secondary: #f0e6da;
+  --bg-card: #ffffff;
+  --text-primary: #222222;
+  --text-secondary: #666666;
+  --accent: #d83b1c;
+  --accent-rgb: 216, 59, 28;
+  --accent-hover: #bc3217;
+  --font-title: 'Cabin', sans-serif;
+  --font-body: 'Cabin', sans-serif;
+  --border-style: 3px solid #222222;
+  --border-radius: 0px;
+  --shadow: 8px 8px 0px #222222;
+  --header-alignment: left;
+  --card-shadow: 4px 4px 0px #222222;
+  --header-bg: linear-gradient(135deg, #f0e6da 0%, #faf6f0 100%);
+}
+
+/* RETRO DINER (Neon Glow & Navy Nights) */
+.theme-retro-diner {
+  --bg-primary: #070913;
+  --bg-secondary: #0f1225;
+  --bg-card: #151934;
+  --text-primary: #ffffff;
+  --text-secondary: #8b96c2;
+  --accent: #ff007f;
+  --accent-rgb: 255, 0, 127;
+  --accent-hover: #e00070;
+  --font-title: 'Fredoka', cursive;
+  --font-body: 'Fredoka', cursive;
+  --border-style: 2px solid #00f0ff;
+  --border-radius: 12px;
+  --shadow: 0 0 15px rgba(0, 240, 255, 0.3), 0 0 3px rgba(255, 0, 127, 0.4);
+  --header-alignment: center;
+  --card-shadow: 0 0 10px rgba(255, 0, 127, 0.15);
+  --header-bg: linear-gradient(180deg, #070913 0%, #0f1225 100%);
+}
+
+/* ====================================================
+   2. Core Component Styles
+==================================================== */
+
+.menu-wrapper {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  padding-bottom: 80px;
+  scroll-behavior: smooth;
+}
+
+/* ---- Header ---- */
+.menu-header {
+  text-align: var(--header-alignment);
+  padding: 70px 20px 50px 20px;
+  background: var(--header-bg);
+  border-bottom: var(--border-style);
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.menu-title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: capitalize;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+  transition: color 0.4s ease;
+  line-height: 1.15;
+}
+
+/* Special Neon Glow only on the title itself for Retro Diner */
+.theme-retro-diner .menu-title {
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.9), 0 0 20px rgba(255, 0, 127, 0.5);
+  color: #ffffff;
+}
+
+.theme-retro-diner .dish-card:hover {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+  border-color: #ff007f;
+}
+
+.menu-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  line-height: 1.6;
+  /* For centered themes, center the tagline */
+  margin: 0 auto;
+}
+
+/* For left-aligned themes, left-align the tagline */
+.theme-fresh-vegan .menu-tagline,
+.theme-pizza-fiesta .menu-tagline {
+  margin: 0;
+}
+
+.theme-fine-dining .menu-tagline {
+  font-style: italic;
+  letter-spacing: 1px;
+  margin: 0 auto;
+}
+
+/* ---- Main Container ---- */
+.menu-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ---- Category Sections ---- */
+.category-section {
+  margin-bottom: 50px;
+}
+
+.category-title {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
+  padding-bottom: 10px;
+}
+
+.category-title-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.category-dish-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  font-family: var(--font-body);
+}
+
+.theme-pizza-fiesta .category-title {
+  border-bottom: 3px solid #222222;
+  text-transform: uppercase;
+}
+
+/* ---- Dishes Grid ---- */
+.dishes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .dishes-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- Dish Card ---- */
+.dish-card {
+  background-color: var(--bg-card);
+  border: var(--border-style);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  height: 140px;
+  cursor: pointer;
+  position: relative;
+}
+
+.dish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.dish-card.liked {
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.theme-pizza-fiesta .dish-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0px #222222;
+}
+
+.dish-image-wrapper {
+  width: 120px;
+  height: 100%;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.dish-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.dish-card:hover .dish-image {
+  transform: scale(1.08);
+}
+
+.dish-details {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.dish-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dish-name {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dish-price {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.dish-description {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dish-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.dish-tags {
+  display: flex;
+  gap: 5px;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.dish-tag {
+  font-size: 0.67rem;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background-color: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.dish-likes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 20px;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.dish-likes:hover {
+  background-color: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.dish-likes.is-liked {
+  color: #e03a3a;
+  background-color: rgba(224, 58, 58, 0.08);
+  border-color: rgba(224, 58, 58, 0.2);
+}
+
+.dish-likes.is-liked:hover {
+  background-color: rgba(224, 58, 58, 0.14);
+}
+
+.dish-likes svg {
+  fill: currentColor;
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.dish-likes:hover svg {
+  transform: scale(1.2);
+}
+
+.dish-likes.is-liked svg {
+  transform: scale(1.1);
+}
+
+/* ====================================================
+   3. Scanner Animation Styles
+==================================================== */
+.scanner-container {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  aspect-ratio: 4/3;
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scanner-laser-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(230, 50, 50, 0) 0%, rgba(230, 50, 50, 0.85) 50%, rgba(230, 50, 50, 0) 100%);
+  box-shadow: 0 0 12px rgba(230, 50, 50, 0.9);
+  z-index: 10;
+  animation: scan-laser 2s infinite ease-in-out;
+}
+
+.scanner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(230, 50, 50, 0.04);
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes scan-laser {
+  0%   { top: 2%; }
+  50%  { top: 96%; }
+  100% { top: 2%; }
+}
+
+/* ====================================================
+   4. Popup Carousel Modal Styles
+==================================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(8, 10, 15, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: modal-fade-in 0.25s ease;
+}
+
+.modal-backdrop.closing {
+  animation: modal-fade-out 0.2s ease forwards;
+}
+
+.modal-card {
+  background-color: #ffffff;
+  color: #1e293b;
+  border-radius: 20px;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  overflow: hidden;
+  animation: modal-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-card.closing {
+  animation: modal-slide-down 0.2s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.modal-image-col {
+  position: relative;
+  background-color: #0a0a0a;
+  height: 280px;
+}
+
+.modal-details-col {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .modal-grid {
+    grid-template-columns: 1.2fr 1fr;
+    height: 520px;
+  }
+  .modal-image-col {
+    height: 100%;
+  }
+  .modal-details-col {
+    height: 100%;
+    overflow-y: auto;
+    padding: 32px;
+  }
+}
+
+/* Animations */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes modal-slide-up {
+  from { transform: scale(0.94) translateY(24px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes modal-slide-down {
+  from { transform: scale(1) translateY(0); opacity: 1; }
+  to   { transform: scale(0.94) translateY(20px); opacity: 0; }
+}
+
+/* Heart burst particle animation */
+@keyframes heart-float-up {
+  0%   { transform: translate(-50%, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -70px) scale(1.6); opacity: 0; }
+}
+
+.heart-burst-particle {
+  position: absolute;
+  color: #e03a3a;
+  font-size: 24px;
+  pointer-events: none;
+  animation: heart-float-up 0.8s ease-out forwards;
+  top: -16px;
+  left: 50%;
+  z-index: 50;
+}
+
+/* ====================================================
+   5. BOOK JOURNAL THEME
+==================================================== */
+.theme-book-journal {
+  --bg-primary: #ece2d0;
+  --bg-secondary: #ebdcb9;
+  --bg-card: #fdfaf2;
+  --text-primary: #2c1d11;
+  --text-secondary: #6e5843;
+  --accent: #8b4513;
+  --accent-rgb: 139, 69, 19;
+  --accent-hover: #73390f;
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Playfair Display', Georgia, serif;
+  --border-style: 1px solid #d4c5b9;
+  --border-radius: 4px;
+  --shadow: 0 15px 35px rgba(44, 29, 17, 0.15);
+  --header-alignment: center;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --header-bg: linear-gradient(180deg, #ebdcb9 0%, #ece2d0 100%);
+}
+
+/* Book Container structure */
+.theme-book-journal .menu-container {
+  width: 100%;
+  max-width: 960px;
+  background-color: #fdfaf2;
+  border: 12px solid #5a3825;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  padding: 0px;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1500px;
+  animation: book-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes book-open {
+  0%   { transform: rotateY(-20deg) rotateX(8deg) scale(0.9); opacity: 0; }
+  100% { transform: rotateY(0deg) rotateX(0deg) scale(1); opacity: 1; }
+}
+
+/* Center book crease binding line */
+@media (min-width: 768px) {
+  .theme-book-journal .menu-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(to right,
+      rgba(0,0,0,0.18) 0%,
+      rgba(0,0,0,0.05) 30%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(0,0,0,0.05) 70%,
+      rgba(0,0,0,0.18) 100%
+    );
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .theme-book-journal .menu-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .theme-book-journal .filter-section {
+    grid-column: span 2;
+    padding: 24px 40px;
+    border-bottom: 2px solid #e5dcc6;
+    background-color: #f5eedc;
+  }
+
+  .theme-book-journal .category-section {
+    padding: 40px;
+    margin-bottom: 0 !important;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .theme-book-journal .category-section:nth-child(even) {
+    background: linear-gradient(to right, #faf4e9, #fdfaf2 8%);
+    padding-right: 50px;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .theme-book-journal .category-section:nth-child(odd) {
+    background: linear-gradient(to left, #faf4e9, #fdfaf2 8%);
+    padding-left: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .theme-book-journal .menu-container {
+    border-width: 6px;
+    padding: 10px;
+  }
+  .theme-book-journal .category-section {
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #faf4e9;
+    border-radius: 4px;
+  }
+}
+
+/* Custom classical book styles for dishes */
+.theme-book-journal .dish-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: auto !important;
+  border-radius: 0px !important;
+  border-bottom: 1px dashed rgba(139, 69, 19, 0.25) !important;
+  padding: 14px 0 !important;
+  transition: background-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.theme-book-journal .dish-card:hover {
+  transform: translateX(4px) !important;
+  background-color: rgba(139, 69, 19, 0.04) !important;
+}
+
+.theme-book-journal .dish-image-wrapper {
+  width: 55px !important;
+  height: 55px !important;
+  border-radius: 50% !important;
+  border: 2px solid #8b4513 !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+}
+
+.theme-book-journal .dish-details {
+  padding: 0 !important;
+}
+
+.theme-book-journal .dish-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: var(--font-title);
+  color: #3e2715;
+}
+
+.theme-book-journal .dish-price {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #8b4513;
+}
+
+.theme-book-journal .dish-description {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #6e5843;
+}
+
+.theme-book-journal .category-title {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  justify-content: center;
+  border-bottom: 2px solid #8b4513;
+  color: #4a2e1b;
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+}
+
+/* ====================================================
+   6. Live Menu Footer
+==================================================== */
+.menu-footer {
+  text-align: center;
+  padding: 24px 20px;
+  border-top: var(--border-style);
+  margin-top: 20px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.menu-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ====================================================
+   7. Filter & Search Section
+==================================================== */
+.filter-section {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: var(--border-style);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  padding: 4px 12px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.search-wrapper:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.1), var(--card-shadow);
+}
+
+.search-icon {
+  font-size: 1rem;
+  margin-right: 10px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex-grow: 1;
+  border: none;
+  background-color: transparent;
+  padding: 10px 0;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  outline: none;
+  font-family: var(--font-body);
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.search-clear-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  line-height: 1;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.search-clear-btn:hover {
+  background-color: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+}
+
+.tabs-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs-container::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  padding: 7px 16px;
+  border-radius: var(--border-radius);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+  outline: none;
+  font-family: var(--font-body);
+  letter-spacing: 0.2px;
+}
+
+.tab-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background-color: var(--accent) !important;
+  color: var(--bg-primary) !important;
+}
+
+/* ====================================================
+   8. Share Button
+==================================================== */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--border-radius);
+  border: var(--border-style);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  font-family: var(--font-body);
+}
+
+.share-btn:hover {
+  background-color: rgba(var(--accent-rgb), 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.12);
+}
+
+.share-btn.copied {
+  background-color: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.3);
+}
+
+/* ====================================================
+   9. Back to Top Button
+==================================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+  font-size: 1.1rem;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.5);
+}
+
+/* ====================================================
+   10. No Results & Empty States
+==================================================== */
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.no-results-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
