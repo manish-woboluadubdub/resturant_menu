@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, use, useCallback } from 'react';
 import PopupCarousel from '@/components/PopupCarousel';
+import FlipBook from '@/components/FlipBook';
 
 const LIKED_KEY = 'dishcraft_liked_dishes';
 
@@ -144,6 +145,11 @@ export default function MenuPage({ params }) {
     : [];
 
   const isDemo = String(menu._id).startsWith('demo-') || String(menu._id) === 'temp';
+
+  // ── Book Journal template = special full-page flip-book experience ──
+  if ((menu.templateId || 'fine-dining') === 'book-journal') {
+    return <FlipBook menu={menu} />;
+  }
 
   return (
     <div className={`menu-wrapper theme-${menu.templateId || 'fine-dining'}`}>

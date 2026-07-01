@@ -940,3 +940,66 @@
   display: block;
   margin-bottom: 12px;
 }
+
+/* ====================================================
+   11. Flip Book Page-Turn Animations (book-journal theme)
+==================================================== */
+
+/**
+ * Forward flip: right page rotates -180° around its LEFT edge (the spine).
+ * At the halfway point the page is edge-on, creating the illusion of thickness.
+ */
+@keyframes bookFlipForward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: none;
+  }
+  25% {
+    box-shadow: -14px 0 28px rgba(0, 0, 0, 0.4),
+                inset -6px 0 16px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow: -20px 0 36px rgba(0, 0, 0, 0.5);
+  }
+  75% {
+    box-shadow: -10px 0 18px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: none;
+  }
+}
+
+/**
+ * Backward flip: left page rotates +180° around its RIGHT edge (the spine).
+ */
+@keyframes bookFlipBackward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: none;
+  }
+  25% {
+    box-shadow: 14px 0 28px rgba(0, 0, 0, 0.4),
+                inset 6px 0 16px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow: 20px 0 36px rgba(0, 0, 0, 0.5);
+  }
+  75% {
+    box-shadow: 10px 0 18px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: none;
+  }
+}
+
+/* Corner fold hover enhancement for book pages */
+.book-corner-right:hover .cornerFoldRight {
+  border-width: 56px 56px 0 0 !important;
+  opacity: 0.9 !important;
+}
+.book-corner-left:hover .cornerFoldLeft {
+  border-width: 0 0 56px 56px !important;
+  opacity: 0.9 !important;
+}
